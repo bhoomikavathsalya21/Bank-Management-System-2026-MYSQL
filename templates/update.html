@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Account</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:'Segoe UI', sans-serif;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.50),
+            rgba(0,0,0,0.50)),
+
+            url('https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=1600&q=80');
+
+            background-size:cover;
+            background-position:center;
+
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:20px;
+        }
+
+        .container{
+
+            width:430px;
+
+            background:rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+
+            border:1px solid rgba(255,255,255,0.18);
+
+            border-radius:18px;
+
+            padding:30px;
+
+            color:white;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+            font-size:28px;
+        }
+
+        h3{
+            margin:15px 0;
+            font-size:18px;
+            color:#ffffff;
+        }
+
+        label{
+            display:block;
+            margin-top:10px;
+            margin-bottom:6px;
+            font-size:15px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"]{
+
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            outline:none;
+            background:rgba(255,255,255,0.16);
+            color:white;
+            margin-bottom:12px;
+        }
+
+        input::placeholder{
+            color:#e2e2e2;
+        }
+
+        .checks label{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            margin:10px 0;
+        }
+
+        hr{
+            border:none;
+            border-top:1px solid rgba(255,255,255,0.2);
+            margin:18px 0;
+        }
+
+        button{
+            width:100%;
+            padding:13px;
+            border:none;
+            border-radius:10px;
+            background:#00c853;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            margin-top:15px;
+        }
+
+        button:hover{
+            background:#00e676;
+        }
+
+        .msg{
+            text-align:center;
+            background:rgba(0,255,150,0.12);
+            padding:10px;
+            border-radius:10px;
+            margin-bottom:18px;
+            color:#8dffc0;
+            font-weight:bold;
+        }
+
+        /* ================= BACK BUTTON ================= */
+        .back-btn{
+            text-align:center;
+            margin-top:18px;
+        }
+
+        .back-btn a{
+            display:inline-block;
+            padding:12px 20px;
+            background:linear-gradient(135deg,#ff9800,#ff5722);
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .back-btn a:hover{
+            transform:scale(1.05);
+        }
+
+    </style>
+
+    <script>
+
+        function toggleFields() {
+
+            document.getElementById("nameField").style.display =
+                document.getElementById("chk_name").checked ? "block" : "none";
+
+            document.getElementById("emailField").style.display =
+                document.getElementById("chk_email").checked ? "block" : "none";
+
+            document.getElementById("pinField").style.display =
+                document.getElementById("chk_pin").checked ? "block" : "none";
+
+            document.getElementById("phoneField").style.display =
+                document.getElementById("chk_phone").checked ? "block" : "none";
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Update Account</h2>
+
+    {% if msg %}
+        <div class="msg">
+            {{ msg.message if msg.message else msg }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Account Number</label>
+
+        <input type="text" name="acc" placeholder="Enter Account Number" required>
+
+        <label>Current PIN</label>
+
+        <input type="password" name="pin" placeholder="Enter Current PIN" required>
+
+        <hr>
+
+        <h3>Select Fields To Update</h3>
+
+        <div class="checks">
+
+            <label>
+                <input type="checkbox" id="chk_name" onclick="toggleFields()"> Name
+            </label>
+
+            <label>
+                <input type="checkbox" id="chk_email" onclick="toggleFields()"> Email
+            </label>
+
+            <label>
+                <input type="checkbox" id="chk_pin" onclick="toggleFields()"> PIN
+            </label>
+
+            <label>
+                <input type="checkbox" id="chk_phone" onclick="toggleFields()"> Phone Number
+            </label>
+
+        </div>
+
+        <hr>
+
+        <div id="nameField" style="display:none;">
+            <label>New Name</label>
+            <input type="text" name="name" placeholder="Enter New Name">
+        </div>
+
+        <div id="emailField" style="display:none;">
+            <label>New Email</label>
+            <input type="email" name="email" placeholder="Enter New Email">
+        </div>
+
+        <div id="pinField" style="display:none;">
+            <label>New PIN</label>
+            <input type="password" name="new_pin" placeholder="Enter New PIN">
+        </div>
+
+        <div id="phoneField" style="display:none;">
+            <label>New Phone Number</label>
+            <input type="text" name="phone" placeholder="Enter New Phone Number">
+        </div>
+
+        <button type="submit">Update Account</button>
+
+    </form>
+
+    <!-- ✅ BACK BUTTON -->
+    <div class="back-btn">
+        <a href="{{ url_for('home') }}">⬅ Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

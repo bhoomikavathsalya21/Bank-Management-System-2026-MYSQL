@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Home Loan Portal</title>
+
+<style>
+
+/* SAME DESIGN (UNCHANGED STYLE) */
+
+body{
+    margin:0;
+    font-family:Segoe UI, Arial, sans-serif;
+    background:url("https://cdn.slidesharecdn.com/ss_thumbnails/bankmanagementsystem-230205085234-1196de84-thumbnail.jpg?width=640&height=640&fit=bounds")
+    no-repeat center center/cover;
+    min-height:100vh;
+    color:white;
+}
+
+.overlay{
+    background:rgba(0,0,0,0.72);
+    min-height:100vh;
+    padding-bottom:60px;
+}
+
+.top-bar{
+    background:rgba(10,61,98,0.92);
+    padding:20px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.container{
+    width:85%;
+    margin:auto;
+    padding:20px;
+}
+
+.section{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    margin-top:20px;
+    border-radius:14px;
+}
+
+h2{ margin-top:0; }
+
+.loan-options{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.loan-card input{ display:none; }
+
+.loan-card{
+    background:rgba(255,255,255,0.10);
+    border:2px solid transparent;
+    padding:20px;
+    border-radius:12px;
+    cursor:pointer;
+    text-align:center;
+    transition:0.3s;
+}
+
+.loan-card:hover{
+    transform:translateY(-5px);
+}
+
+.loan-card:has(input:checked){
+    border:2px solid #00e6a7;
+    background:rgba(0,184,148,0.25);
+}
+
+.checkmark{
+    display:none;
+}
+
+.loan-card:has(input:checked) .checkmark{
+    display:block;
+    color:#00e6a7;
+    font-weight:bold;
+}
+
+.form-group{
+    margin-top:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input, textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    outline:none;
+}
+
+textarea{ resize:vertical; }
+
+/* TERMS */
+.terms-box{
+    margin-top:25px;
+    padding:15px;
+    background:rgba(255,255,255,0.10);
+    border-radius:10px;
+}
+
+.terms-box ul{
+    margin:10px 0;
+    padding-left:20px;
+}
+
+/* BUTTONS */
+.btn-group{
+    margin-top:25px;
+    display:flex;
+    gap:15px;
+}
+
+.apply-btn{
+    flex:1;
+    padding:18px;
+    background:#00c896;
+    border:none;
+    border-radius:10px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+}
+
+.apply-btn:hover{
+    background:#00a97f;
+}
+
+.back-btn{
+    flex:1;
+    padding:18px;
+    background:rgba(255,255,255,0.18);
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+}
+
+.back-btn:hover{
+    background:rgba(255,255,255,0.30);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="top-bar">
+🏠 Home Loan Application Portal
+</div>
+
+<div class="container">
+
+<form action="/loan/home/submit" method="POST">
+
+<!-- OVERVIEW -->
+<div class="section">
+<h2>📌 Overview</h2>
+<p>Home loans help you buy, build, or renovate your dream house with flexible EMI options.</p>
+</div>
+
+<!-- LOAN TYPE -->
+<div class="section">
+<h2>📊 Select Your Loan Scheme</h2>
+
+<div class="loan-options">
+
+<label class="loan-card">
+<input type="radio" name="loan_type" value="basic" required>
+<div class="checkmark">✓ Selected</div>
+<h3>Basic Loan</h3>
+<p>₹10 Lakhs</p>
+</label>
+
+<label class="loan-card">
+<input type="radio" name="loan_type" value="standard">
+<div class="checkmark">✓ Selected</div>
+<h3>Standard Loan</h3>
+<p>₹25 Lakhs</p>
+</label>
+
+<label class="loan-card">
+<input type="radio" name="loan_type" value="premium">
+<div class="checkmark">✓ Selected</div>
+<h3>Premium Loan</h3>
+<p>₹50 Lakhs</p>
+</label>
+
+</div>
+</div>
+
+<!-- DETAILS -->
+<div class="section">
+
+<h2>📝 Applicant Details</h2>
+
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" name="fullname" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" name="email" required>
+</div>
+
+<div class="form-group">
+<label>Phone Number</label>
+<input type="tel" name="mobile" pattern="[0-9]{10}" required>
+</div>
+
+<div class="form-group">
+<label>Annual Income</label>
+<input type="number" name="income" required>
+</div>
+
+<div class="form-group">
+<label>Property Location</label>
+<input type="text" name="location" required>
+</div>
+
+<div class="form-group">
+<label>Property Value</label>
+<input type="number" name="property_value" required>
+</div>
+
+</div>
+
+<!-- BANK -->
+<div class="section">
+
+<h2>🏦 Bank Details</h2>
+
+<div class="form-group">
+<label>Account Holder Name</label>
+<input type="text" name="account_holder" required>
+</div>
+
+<div class="form-group">
+<label>Account Number</label>
+<input type="number" name="account_number" required>
+</div>
+
+<div class="form-group">
+<label>Bank Phone Number</label>
+<input type="tel" name="bank_phone" pattern="[0-9]{10}" required>
+</div>
+
+<div class="form-group">
+<label>Reason for Loan</label>
+<textarea rows="4" name="reason" required></textarea>
+</div>
+
+</div>
+
+<!-- TERMS -->
+<div class="section terms-box">
+
+<h2>📌 Terms & Conditions</h2>
+
+<ul>
+<li>All details must be accurate and verifiable.</li>
+<li>Bank has the right to approve or reject application.</li>
+<li>False information leads to rejection.</li>
+<li>Loan repayment must follow EMI schedule.</li>
+<li>Property documents must be provided during verification.</li>
+</ul>
+
+<label>
+<input type="checkbox" required>
+I agree to Terms & Conditions
+</label>
+
+</div>
+
+<!-- BUTTONS -->
+<div class="btn-group">
+
+<button class="apply-btn" type="submit">
+SUBMIT HOME LOAN
+</button>
+
+<button class="back-btn" type="button" onclick="history.back()">
+⬅ BACK
+</button>
+
+</div>
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>

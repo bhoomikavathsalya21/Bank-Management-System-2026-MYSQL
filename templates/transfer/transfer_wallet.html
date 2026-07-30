@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wallet Transfer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            margin-top: 18px;
+            padding: 10px 16px;
+
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+
+            color: white;
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .msg {
+            margin-top: 15px;
+            color: #00ffbf;
+            text-align: center;
+        }
+
+        /* 🔥 ADD THIS for proper layout */
+        .container {
+            width: 420px;
+            margin: auto;
+            margin-top: 60px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #00b894;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #019875;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Wallet Transfer</h1>
+</header>
+
+<div class="container">
+
+    <h2>👛 Wallet Transfer</h2>
+
+    <!-- ✅ THIS IS PERFECT (NO CHANGE NEEDED) -->
+    <form method="POST" action="/transfer/wallet">
+
+        <input type="text" name="sender" placeholder="Enter Sender Account Number" required>
+
+        <input type="text" name="wallet" placeholder="Enter Receiver Wallet ID" required>
+
+        <input type="number" name="amount" placeholder="Enter Amount" required>
+
+        <input type="password" name="pin" placeholder="Enter PIN" required>
+
+        <button type="submit">Transfer Money</button>
+
+    </form>
+
+    {% if msg %}
+        <div class="msg">{{ msg }}</div>
+    {% endif %}
+
+    <a href="/home" class="back-btn">
+        ⬅ Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

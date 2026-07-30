@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Services</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: url("https://images.unsplash.com/photo-1560518883-ce09059eeffa") no-repeat center center/cover;
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* DARK OVERLAY */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding-top: 40px;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 30px;
+            color: #ffd369;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            width: 220px;
+            padding: 25px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+
+            background: linear-gradient(135deg, #0f172a, #312e81);
+
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: 0.3s ease;
+            font-weight: bold;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            box-shadow: 0 10px 25px rgba(0,198,255,0.4);
+        }
+
+        /* BACK BUTTON STYLE */
+        .back-btn {
+            margin-top: 40px;
+            padding: 12px 25px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="content">
+
+    <h1>Loan Services</h1>
+
+    <div class="container">
+
+        <a class="card" href="{{ url_for('education_loan') }}">Education Loan</a>
+        <a class="card" href="{{ url_for('home_loan') }}">Home Loan</a>
+        <a class="card" href="{{ url_for('agriculture_loan') }}">Agriculture Loan</a>
+        <a class="card" href="{{ url_for('vehicle_loan') }}">Vehicle Loan</a>
+        <a class="card" href="{{ url_for('business_loan') }}">Business Loan</a>
+
+    </div>
+
+    <!-- ✅ BACK BUTTON -->
+    <button class="back-btn" onclick="history.back()">
+        ⬅ BACK
+    </button>
+
+</div>
+
+</body>
+</html>

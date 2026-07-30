@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>QR Transfer</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Segoe UI', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('https://images.unsplash.com/photo-1601597111158-2fceff292cdc?q=80&w=1470&auto=format&fit=crop');
+            background-size:cover;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:420px;
+            background:rgba(255,255,255,0.12);
+            backdrop-filter:blur(10px);
+            padding:30px;
+            border-radius:18px;
+            color:white;
+        }
+
+        h1,h2{
+            text-align:center;
+            margin-bottom:15px;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+
+        input{
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            outline:none;
+        }
+
+        button{
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            background:#6c5ce7;
+            color:white;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#4e3fcf;
+        }
+
+        .msg{
+            text-align:center;
+            margin-top:10px;
+            color:#00ffbf;
+        }
+
+        /* ✅ BACK BUTTON STYLE */
+        .back-btn{
+            text-align:center;
+            margin-top:15px;
+        }
+
+        .back-btn a{
+            display:inline-block;
+            padding:10px 18px;
+            background:linear-gradient(135deg,#2196f3,#1565c0);
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .back-btn a:hover{
+            transform:scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏦 QR Transfer</h1>
+    <h2>🔳 Pay using QR Code</h2>
+
+    <!-- FORM -->
+    <form method="POST" action="/transfer/qr">
+
+        <input type="text"
+               name="sender"
+               placeholder="Sender Account Number"
+               required>
+
+        <input type="text"
+               name="qr"
+               placeholder="Receiver QR ID"
+               required>
+
+        <input type="number"
+               name="amount"
+               placeholder="Enter Amount"
+               required>
+
+        <input type="password"
+               name="pin"
+               placeholder="Enter PIN"
+               required>
+
+        <button type="submit">Pay Now</button>
+
+    </form>
+
+    {% if msg %}
+        <div class="msg">{{ msg }}</div>
+    {% endif %}
+
+    <!-- ✅ FIXED BACK BUTTON -->
+    <div class="back-btn">
+        <a href="/home">⬅ Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

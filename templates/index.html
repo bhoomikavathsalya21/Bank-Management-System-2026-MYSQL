@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bank Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+            url('https://images.unsplash.com/photo-1601597111158-2fceff292cdc?q=80&w=1600&auto=format&fit=crop')
+            no-repeat center center/cover;
+
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* HEADER */
+        header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        header h1{
+            font-size: 32px;
+        }
+
+        /* LOGOUT BUTTON */
+        .logout-btn{
+            background: red;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover{
+            background: darkred;
+            transform: scale(1.05);
+        }
+
+        /* NAVIGATION */
+        nav{
+            text-align: center;
+            padding: 18px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        nav a{
+            display: inline-block;
+            margin: 0 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        nav a:hover{
+            background: #00b894;
+            color: white;
+        }
+
+        /* HERO SECTION */
+        .hero{
+            width: 90%;
+            max-width: 900px;
+            margin: 80px auto;
+            text-align: center;
+            background: rgba(255,255,255,0.15);
+            padding: 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .hero h2{
+            font-size: 45px;
+            margin-bottom: 20px;
+            color: #ffeaa7;
+        }
+
+        .hero p{
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero a{
+            display: inline-block;
+            padding: 15px 35px;
+            background: #00b894;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero a:hover{
+            background: #019875;
+            transform: scale(1.05);
+        }
+
+        /* FEATURE BOXES */
+        .features{
+            width: 90%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card{
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .card:hover{
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .card h3{
+            margin-bottom: 15px;
+            color: #ffeaa7;
+        }
+
+        .card p{
+            margin-bottom: 20px;
+        }
+
+        .card a{
+            text-decoration: none;
+            background: #0984e3;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .card a:hover{
+            background: #0769b1;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <h1>Bank Management System</h1>
+
+        <!-- LOGOUT -->
+        <a class="logout-btn" href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+
+        <a href="/home">Home</a>
+        <a href="/create">Create Account</a>
+        <a href="/deposit">Deposit</a>
+        <a href="/withdraw">Withdraw</a>
+        <a href="/transfer">Transfer Money</a>
+        <a href="/details">Account Details</a>
+        <a href="/update">Update</a>
+        <a href="/delete">Delete</a>
+        <a href="/loan">Loan Services</a>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <h2>Smart Digital Banking</h2>
+
+        <p>
+            Create accounts, deposit money, withdraw money,
+            transfer money securely, update account details,
+            apply for loans, and manage your banking using
+            a modern digital banking system.
+        </p>
+
+        <a href="/create">
+            Get Started
+        </a>
+
+    </section>
+
+    <!-- FEATURE CARDS -->
+    <section class="features">
+
+        <div class="card">
+            <h3>Create Account</h3>
+            <p>Open your new bank account easily.</p>
+            <a href="/create">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Money Transfer</h3>
+            <p>Transfer money securely anytime.</p>
+            <a href="/transfer">Transfer</a>
+        </div>
+
+        <div class="card">
+            <h3>Loan Services</h3>
+            <p>Apply for education, home and business loans.</p>
+            <a href="/loan">Apply Loan</a>
+        </div>
+
+        <div class="card">
+            <h3>Account Details</h3>
+            <p>Check your complete account information.</p>
+            <a href="/details">View</a>
+        </div>
+
+    </section>
+
+</body>
+
+</html>

@@ -1,0 +1,209 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+body{
+    background:
+    linear-gradient(rgba(0,0,0,0.72),
+    rgba(0,0,0,0.72)),
+    url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    min-height:100vh;
+    color:white;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 35px;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.10);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+header h1{
+    font-size:36px;
+    font-weight:bold;
+    color:#ffeaa7;
+}
+
+/* =========================================================
+   NAV
+========================================================= */
+nav{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    white-space:nowrap;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    padding:11px 18px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.10);
+    transition:0.3s;
+}
+
+nav a:hover{
+    background:white;
+    color:black;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero{
+    width:90%;
+    max-width:1000px;
+    margin:70px auto;
+    text-align:center;
+    background:rgba(255,255,255,0.10);
+    padding:60px 40px;
+    border-radius:28px;
+    backdrop-filter:blur(15px);
+}
+
+.hero h2{
+    font-size:58px;
+    color:#ffeaa7;
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+.container{
+    width:92%;
+    max-width:1100px;
+    margin:45px auto;
+    padding:35px;
+    background:rgba(255,255,255,0.10);
+    border-radius:24px;
+    backdrop-filter:blur(14px);
+}
+
+/* =========================================================
+   INPUTS
+========================================================= */
+input,select,textarea{
+    width:100%;
+    padding:15px;
+    margin:12px 0;
+    border:none;
+    border-radius:14px;
+    background:white;
+    color:black;
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+button{
+    width:100%;
+    padding:15px;
+    margin-top:18px;
+    border:none;
+    border-radius:14px;
+    background:#ffffff;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#f1f1f1;
+    transform:translateY(-2px);
+}
+
+/* =========================================================
+   ⭐ LOAN CARDS (FINAL FIXED DESIGN)
+========================================================= */
+
+.card,
+.transfer-card,
+.loan-card{
+    display:inline-block;
+    min-width:280px;
+    margin:15px;
+    padding:30px 25px;
+
+    text-align:center;
+    text-decoration:none;
+
+    border-radius:22px;
+    border:1px solid rgba(255,255,255,0.15);
+
+    color:#e2e8f0;
+
+    /* DEFAULT DARK BANK LOOK */
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+
+    transition:0.3s ease;
+}
+
+/* HOVER EFFECT */
+.card:hover,
+.transfer-card:hover,
+.loan-card:hover{
+    transform:scale(1.06) translateY(-8px);
+
+    /* BLUE PREMIUM HOVER */
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+
+    box-shadow:0 12px 28px rgba(56,189,248,0.35);
+    color:white;
+}
+
+/* =========================================================
+   CARD TEXT
+========================================================= */
+.card h3{
+    color:#ffeaa7;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:14px;
+    line-height:1.5;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    header h1{
+        font-size:28px;
+    }
+
+    .hero h2{
+        font-size:40px;
+    }
+
+    .container{
+        width:95%;
+        padding:25px;
+    }
+}

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Account Details</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+            url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80');
+
+            background-size:cover;
+            background-position:center;
+        }
+
+        .card{
+
+            width:430px;
+
+            padding:28px;
+
+            border-radius:22px;
+
+            background:rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(18px);
+            -webkit-backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,0.25);
+
+            box-shadow:0 8px 30px rgba(0,0,0,0.35);
+
+            color:white;
+        }
+
+        .title{
+
+            text-align:center;
+
+            font-size:24px;
+            font-weight:bold;
+
+            margin-bottom:20px;
+
+            letter-spacing:1px;
+        }
+
+        form input{
+
+            width:100%;
+
+            padding:13px;
+
+            margin:10px 0;
+
+            border:none;
+            outline:none;
+
+            border-radius:12px;
+
+            background:rgba(255,255,255,0.18);
+
+            color:white;
+
+            font-size:14px;
+        }
+
+        form input::placeholder{
+            color:#dddddd;
+        }
+
+        form button{
+
+            width:100%;
+
+            padding:13px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:linear-gradient(135deg,#2196f3,#1565c0);
+
+            color:white;
+
+            font-size:15px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        form button:hover{
+            transform:scale(1.02);
+            background:linear-gradient(135deg,#42a5f5,#1976d2);
+        }
+
+        .row{
+
+            display:flex;
+            justify-content:space-between;
+
+            margin:14px 0;
+
+            padding:10px;
+
+            border-radius:10px;
+
+            background:rgba(255,255,255,0.08);
+        }
+
+        .label{
+            color:#dcdcdc;
+        }
+
+        .value{
+            font-weight:bold;
+            color:white;
+        }
+
+        .balance{
+
+            margin-top:18px;
+
+            padding:16px;
+
+            border-radius:14px;
+
+            background:rgba(0,255,170,0.12);
+
+            text-align:center;
+
+            font-size:20px;
+            font-weight:bold;
+
+            color:#00ffbf;
+        }
+
+        .error{
+
+            text-align:center;
+
+            margin-bottom:15px;
+
+            color:#ff6b6b;
+
+            font-weight:bold;
+        }
+
+        .empty{
+
+            text-align:center;
+
+            margin-top:15px;
+
+            color:#dddddd;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-btn{
+
+            margin-top:20px;
+            text-align:center;
+        }
+
+        .back-btn a{
+
+            display:inline-block;
+
+            padding:12px 22px;
+
+            background:linear-gradient(135deg,#ff9800,#ff5722);
+            color:white;
+
+            text-decoration:none;
+
+            border-radius:10px;
+
+            font-weight:bold;
+
+            transition:0.3s;
+        }
+
+        .back-btn a:hover{
+            transform:scale(1.05);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="title">
+        🏦 ACCOUNT DETAILS
+    </div>
+
+    {% if msg %}
+        <div class="error">
+            {{ msg }}
+        </div>
+    {% endif %}
+
+    {% if not account %}
+
+    <form method="POST">
+
+        <input type="text" name="acc" placeholder="Enter Account Number" required>
+
+        <input type="password" name="pin" placeholder="Enter PIN" required>
+
+        <button type="submit">
+            View Account
+        </button>
+
+    </form>
+
+    {% endif %}
+
+    {% if account %}
+
+        <div class="row">
+            <span class="label">Name</span>
+            <span class="value">{{ account.name }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Age</span>
+            <span class="value">{{ account.age }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Email</span>
+            <span class="value">{{ account.email }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Phone</span>
+            <span class="value">{{ account.phone }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Account No</span>
+            <span class="value">{{ account.account_no }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">UPI</span>
+            <span class="value">{{ account.upi }}</span>
+        </div>
+
+        <div class="balance">
+            Balance ₹ {{ account.balance }}
+        </div>
+
+    {% else %}
+
+        {% if not msg %}
+            <p class="empty">
+                Enter account details to continue
+            </p>
+        {% endif %}
+
+    {% endif %}
+
+    <!-- ✅ BACK BUTTON -->
+    <div class="back-btn">
+        <a href="{{ url_for('home') }}">⬅ Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deposit Money</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Segoe UI', sans-serif;
+
+            background:
+            linear-gradient(rgba(8,15,25,0.60),
+            rgba(8,15,25,0.60)),
+
+            url('https://img.freepik.com/premium-photo/vector-illustration-bank-office-interior-atm-cash-counter-bank-staff-desks_1029476-113011.jpg?w=1480');
+
+            background-size:cover;
+            background-position:center;
+
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:20px;
+        }
+
+        /* GLASS CARD */
+        .card{
+
+            width:430px;
+
+            background:rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(14px);
+            -webkit-backdrop-filter:blur(14px);
+
+            border:1px solid rgba(255,255,255,0.18);
+
+            border-radius:24px;
+
+            padding:35px;
+
+            box-shadow:0 15px 45px rgba(0,0,0,0.5);
+
+            color:white;
+        }
+
+        .title{
+
+            text-align:center;
+
+            font-size:28px;
+
+            font-weight:700;
+
+            margin-bottom:28px;
+
+            letter-spacing:1px;
+        }
+
+        .msg{
+
+            background:rgba(0,255,170,0.15);
+
+            border:1px solid rgba(0,255,170,0.3);
+
+            color:#00ffbf;
+
+            padding:12px;
+
+            border-radius:12px;
+
+            margin-bottom:18px;
+
+            text-align:center;
+
+            font-weight:bold;
+        }
+
+        .error{
+
+            background:rgba(255,0,80,0.15);
+
+            border:1px solid rgba(255,0,80,0.3);
+
+            color:#ff6b8b;
+
+            padding:12px;
+
+            border-radius:12px;
+
+            margin-bottom:18px;
+
+            text-align:center;
+
+            font-weight:bold;
+        }
+
+        .info{
+
+            background:rgba(255,255,255,0.08);
+
+            border-radius:16px;
+
+            padding:18px;
+
+            margin-bottom:22px;
+        }
+
+        .info p{
+
+            margin:10px 0;
+
+            font-size:16px;
+        }
+
+        .info b{
+
+            color:#ffffff;
+        }
+
+        form{
+
+            display:flex;
+
+            flex-direction:column;
+        }
+
+        form input{
+
+            width:100%;
+
+            padding:14px;
+
+            margin-bottom:16px;
+
+            border:none;
+
+            outline:none;
+
+            border-radius:12px;
+
+            background:rgba(255,255,255,0.16);
+
+            color:white;
+
+            font-size:15px;
+        }
+
+        form input::placeholder{
+
+            color:#e0e0e0;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:linear-gradient(135deg,#00c853,#69f0ae);
+
+            color:#081019;
+
+            font-size:17px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            transform:translateY(-2px);
+
+            box-shadow:0 8px 20px rgba(0,255,150,0.3);
+        }
+
+        .back-btn{
+
+            margin-top:15px;
+
+            background:linear-gradient(135deg,#2196f3,#64b5f6);
+
+            color:white;
+        }
+
+        .back-btn:hover{
+
+            box-shadow:0 8px 20px rgba(33,150,243,0.4);
+        }
+
+        a{
+
+            text-decoration:none;
+        }
+
+        @media(max-width:500px){
+
+            .card{
+
+                width:100%;
+
+                padding:25px;
+            }
+
+            .title{
+
+                font-size:24px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="title">
+        Deposit Money
+    </div>
+
+    <!-- MESSAGE -->
+    {% if msg %}
+
+        <div class="{% if 'success' in msg|lower %}msg{% else %}error{% endif %}">
+            {{ msg }}
+        </div>
+
+    {% endif %}
+
+    <!-- UPDATED ACCOUNT -->
+    {% if account %}
+
+        <div class="info">
+
+            <p><b>Name :</b> {{ account['name'] }}</p>
+
+            <p><b>Account No :</b> {{ account['account_no'] }}</p>
+
+            <p><b>Available Balance :</b> ₹{{ account['balance'] }}</p>
+
+        </div>
+
+    {% endif %}
+
+    <!-- FORM -->
+    <form method="POST">
+
+        <input
+            type="text"
+            name="acc"
+            placeholder="Enter Account Number"
+            required
+        >
+
+        <input
+            type="password"
+            name="pin"
+            placeholder="Enter PIN"
+            required
+        >
+
+        <input
+            type="number"
+            name="amount"
+            placeholder="Enter Deposit Amount"
+            required
+        >
+
+        <button type="submit">
+            Deposit Amount
+        </button>
+
+    </form>
+
+    <!-- BACK BUTTON -->
+
+    <a href="{{ url_for('home') }}">
+
+        <button
+            type="button"
+            class="back-btn"
+        >
+            ⬅ Back to Home
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+</html>

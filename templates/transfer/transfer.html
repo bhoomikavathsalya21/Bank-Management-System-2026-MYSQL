@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Transfer Money</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Bank Management System</h1>
+
+    <nav>
+
+        <!-- FIXED: Home should go to dashboard, not login -->
+        <a href="{{ url_for('home') }}">Home</a>
+
+        <a href="{{ url_for('create') }}">Create</a>
+
+        <a href="{{ url_for('deposit') }}">Deposit</a>
+
+        <a href="{{ url_for('withdraw') }}">Withdraw</a>
+
+        <a href="{{ url_for('details') }}">Details</a>
+
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <h2>Select Transfer Method</h2>
+
+    <div class="transfer-options">
+
+        <a href="{{ url_for('transfer_account') }}" class="transfer-card">
+            🏦 Bank Account Transfer
+        </a>
+
+        <a href="{{ url_for('transfer_phone') }}" class="transfer-card">
+            📱 Phone Number Transfer
+        </a>
+
+        <a href="{{ url_for('transfer_upi') }}" class="transfer-card">
+            💳 UPI Transfer
+        </a>
+
+        <a href="{{ url_for('transfer_qr') }}" class="transfer-card">
+            🔳 QR Transfer
+        </a>
+
+        <a href="{{ url_for('transfer_wallet') }}" class="transfer-card">
+            👛 Wallet Transfer
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

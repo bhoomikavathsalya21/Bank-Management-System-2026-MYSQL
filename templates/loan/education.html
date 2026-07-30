@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Education Loan Portal</title>
+
+<style>
+
+/* (YOUR ORIGINAL CSS KEPT SAME — NO CHANGES) */
+
+body{
+    margin:0;
+    font-family:Segoe UI, Arial, sans-serif;
+    background:url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f")
+    no-repeat center center/cover;
+    min-height:100vh;
+    color:white;
+}
+
+.overlay{
+    background:rgba(0,0,0,0.72);
+    min-height:100vh;
+    padding-bottom:60px;
+}
+
+.top-bar{
+    background:rgba(10,61,98,0.92);
+    padding:20px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.container{
+    width:85%;
+    margin:auto;
+    padding:20px;
+}
+
+.section{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    margin-top:20px;
+    border-radius:14px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.35);
+}
+
+h2{ margin-top:0; }
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.box{
+    background:rgba(255,255,255,0.15);
+    padding:18px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.loan-options{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.loan-card input{ display:none; }
+
+.loan-card{
+    background:rgba(255,255,255,0.10);
+    border:2px solid transparent;
+    padding:20px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    position:relative;
+    text-align:center;
+}
+
+.loan-card:hover{
+    transform:translateY(-5px);
+    background:rgba(255,255,255,0.18);
+}
+
+.loan-card:has(input:checked){
+    border:2px solid #00e6a7;
+    background:rgba(0,184,148,0.28);
+}
+
+.checkmark{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#00b894;
+    color:white;
+    padding:4px 8px;
+    border-radius:5px;
+    font-size:12px;
+    display:none;
+}
+
+.loan-card:has(input:checked) .checkmark{
+    display:block;
+}
+
+.form-group{
+    margin-top:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+    box-sizing:border-box;
+    background:rgba(255,255,255,0.15);
+    color:white;
+}
+
+textarea{ resize:vertical; }
+
+.apply-section{
+    text-align:center;
+}
+
+.apply-btn{
+    background:#00c896;
+    color:white;
+    padding:18px 45px;
+    border:none;
+    border-radius:10px;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:35px;
+    transition:0.3s;
+}
+
+.apply-btn:hover{
+    background:#00a97f;
+    transform:scale(1.05);
+}
+
+.note{
+    margin-top:15px;
+    font-size:16px;
+    color:#f1f1f1;
+}
+
+.bottom-nav{
+    text-align:center;
+    margin-top:30px;
+}
+
+.back-btn{
+    background:rgba(255,255,255,0.18);
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.back-btn:hover{
+    background:rgba(255,255,255,0.35);
+}
+
+.terms-box{
+    margin-top:25px;
+    padding:15px;
+    background:rgba(255,255,255,0.10);
+    border-radius:10px;
+}
+
+.terms-box ul{
+    margin:10px 0;
+    padding-left:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="top-bar">
+🎓 Education Loan Application Portal
+</div>
+
+<div class="container">
+
+<form action="/loan/education/submit" method="POST">
+
+<!-- OVERVIEW -->
+<div class="section">
+<h2>📌 Overview</h2>
+<p>Education loans help students pursue higher education by covering tuition fees, hostel charges, books, and other academic expenses.</p>
+</div>
+
+<!-- INFO -->
+<div class="section">
+<h2>⏳ Processing Information</h2>
+
+<div class="info-grid">
+<div class="box"><h3>Approval Time</h3><p>2–5 Days</p></div>
+<div class="box"><h3>Repayment</h3><p>After Course + 6 Months</p></div>
+<div class="box"><h3>Eligibility</h3><p>10+2 + Admission Proof</p></div>
+</div>
+</div>
+
+<!-- LOAN TYPE -->
+<div class="section">
+<h2>📊 Select Loan Scheme</h2>
+
+<div class="loan-options">
+
+<label class="loan-card">
+<input type="radio" name="loan_type" value="basic" required>
+<div class="checkmark">✓ Selected</div>
+<h3>Basic Loan</h3>
+<p>₹5 Lakhs</p>
+</label>
+
+<label class="loan-card">
+<input type="radio" name="loan_type" value="standard">
+<div class="checkmark">✓ Selected</div>
+<h3>Standard Loan</h3>
+<p>₹10 Lakhs</p>
+</label>
+
+<label class="loan-card">
+<input type="radio" name="loan_type" value="premium">
+<div class="checkmark">✓ Selected</div>
+<h3>Premium Loan</h3>
+<p>₹20 Lakhs</p>
+</label>
+
+</div>
+</div>
+
+<!-- DETAILS -->
+<div class="section">
+
+<h2>📝 Applicant Details</h2>
+
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" name="fullname" required>
+</div>
+
+<div class="form-group">
+<label>Phone Number</label>
+<input type="tel" name="mobile" pattern="[0-9]{10}" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" name="email" required>
+</div>
+
+<div class="form-group">
+<label>Course Type</label>
+<select name="course" required>
+<option value="">Select Course</option>
+<option>B.E / B.Tech</option>
+<option>M.E / M.Tech</option>
+<option>MBA</option>
+<option>Medical</option>
+<option>Abroad</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>College Name</label>
+<input type="text" name="college" required>
+</div>
+
+<div class="form-group">
+<label>Annual Income</label>
+<input type="number" name="income" required>
+</div>
+
+</div>
+
+<!-- BANK -->
+<div class="section">
+
+<h2>🏦 Bank Details</h2>
+
+<div class="form-group">
+<label>Account Holder Name</label>
+<input type="text" name="holdername" required>
+</div>
+
+<div class="form-group">
+<label>Account Number</label>
+<input type="number" name="accountnumber" required>
+</div>
+
+</div>
+
+<!-- TERMS & CONDITIONS (NEW ADDED) -->
+<div class="section terms-box">
+
+<h2>📌 Terms & Conditions</h2>
+
+<ul>
+<li>You confirm that all details provided are correct.</li>
+<li>Bank has full right to verify documents.</li>
+<li>False information may lead to rejection.</li>
+<li>Loan approval depends on eligibility.</li>
+<li>Repayment must be done on time as per agreement.</li>
+</ul>
+
+<label>
+<input type="checkbox" required>
+I agree to Terms & Conditions
+</label>
+
+</div>
+
+<!-- SUBMIT -->
+<div class="apply-section">
+
+<button class="apply-btn" type="submit">
+SUBMIT LOAN APPLICATION
+</button>
+
+<div class="note">
+✅ Your application will be reviewed after submission.
+</div>
+
+</div>
+
+</form>
+
+<!-- BACK BUTTON -->
+<div class="bottom-nav">
+<button class="back-btn" onclick="history.back()">⬅ BACK</button>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
